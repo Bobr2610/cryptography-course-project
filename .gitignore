@@ -1,0 +1,12 @@
+bin/
+obj/
+data/
+*.key
+.vs/
+artifacts/
+*.aux
+*.out
+*.toc
+*.log
+src/Server/wwwroot/_framework/
+src/Server/wwwroot/dotnet*

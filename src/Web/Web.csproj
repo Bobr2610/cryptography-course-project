@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup><OutputType>Exe</OutputType><AllowUnsafeBlocks>true</AllowUnsafeBlocks><WasmMainJSPath>bridge.js</WasmMainJSPath></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Crypto/Crypto.csproj" /></ItemGroup>
+</Project>

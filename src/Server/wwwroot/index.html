@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Хранилище файлов</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>Хранилище файлов</strong><span id="identity"></span><button hidden id="logout" class="quiet">Выйти</button></header>
+<main><section id="access"><h1 id="auth-title">Вход</h1>
+<form id="auth"><label>Логин<input id="login" autocomplete="username" required maxlength="64"></label>
+<label>Пароль<input id="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+<button id="submit-auth">Войти</button></form><button id="switch" class="quiet">Создать аккаунт</button></section>
+<section hidden id="workspace"><h1>Мои файлы</h1>
+<div class="panel"><h2>Ключ</h2><p id="key-state">Выберите ключ или сохраните новый.</p>
+<div class="row"><label class="picker">Открыть ключ<input type="file" id="key" accept=".key"></label>
+<button class="quiet" id="generate">Сохранить новый ключ</button></div></div>
+<form class="panel" id="upload"><h2>Загрузка</h2><label>Файл<input type="file" id="source" required></label>
+<label>Алгоритм<select id="suite"></select></label><button>Зашифровать и загрузить</button></form>
+<div class="panel"><h2>Файлы на сервере</h2><ul id="files"></ul></div></section>
+<p id="status" role="status" aria-live="polite"></p><button hidden class="quiet" id="cancel">Отменить операцию</button>
+</main><script type="module" src="/js/app.js"></script></body></html>
+

@@ -10,3 +10,4 @@ artifacts/
 *.log
 src/Server/wwwroot/_framework/
 src/Server/wwwroot/dotnet*
+node_modules/

@@ -4,7 +4,7 @@ internal static class MagentaTransform
 {
     private static readonly byte[] F = BuildSubstitution();
 
-    private static byte[] BuildSubstitution()
+    internal static byte[] BuildSubstitution()
     {
         var table = new byte[256];
         int value = 1;
@@ -18,7 +18,7 @@ internal static class MagentaTransform
     }
 
     // One P permutation combines the eight pairs from opposite halves.
-    private static void Permute(ReadOnlySpan<byte> source, Span<byte> result)
+    internal static void Permute(ReadOnlySpan<byte> source, Span<byte> result)
     {
         for (int i = 0; i < 8; i++)
         {
@@ -28,7 +28,7 @@ internal static class MagentaTransform
         }
     }
 
-    private static void TransformT(Span<byte> block)
+    internal static void TransformT(Span<byte> block)
     {
         Span<byte> temp = stackalloc byte[16];
         for (int i = 0; i < 2; i++)
@@ -57,3 +57,4 @@ internal static class MagentaTransform
         for (int i = 0; i < 8; i++) left[i] ^= state[2 * i];
     }
 }
+

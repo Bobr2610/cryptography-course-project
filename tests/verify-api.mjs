@@ -1,3 +1,5 @@
+import { DatabaseSync } from 'node:sqlite';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -50,6 +52,20 @@ try {
   assert.deepEqual(await (await call('files',second)).json(),[]);
   const {maxBytes} = await (await fetch(url+'settings')).json();
   assert.equal((await call('files?name=large',first,'POST',Buffer.alloc(maxBytes+1024))).status,413);
+  const database = new DatabaseSync(join(directory, 'files.sqlite'));
+  const passwordHashes = database.prepare('SELECT hash FROM accounts').all();
+  assert.equal(passwordHashes.length, 2);
+  assert.notEqual(passwordHashes[0].hash,passwordHashes[1].hash);
+  for (const {hash} of passwordHashes) {
+    const record = Buffer.from(hash,'base64');
+    assert.equal(record[0],1); // Identity V3
+    assert.ok(record.readUInt32BE(9) >= 16); // salt length
+    assert.ok(record.length >= 13 + record.readUInt32BE(9) + 16);
+  }
+  const digest = createHash('sha256').update(Buffer.from(second,'hex')).digest();
+  assert.equal(database.prepare('UPDATE sessions SET expires=0 WHERE digest=?').run(digest).changes,1);
+  database.close();
+  assert.equal((await call('files',second)).status,401);
   await stop();
   await start();
   assert.deepEqual(await (await call('files',first)).json(),[{id,path:'/Demo.bin',size:bytes.length}]);
@@ -58,3 +74,4 @@ try {
   assert.deepEqual(await (await call('files',first)).json(),[]);
   console.log('API authorization, concurrency, limits and restart checks passed.');
 } finally { await stop(); }
+

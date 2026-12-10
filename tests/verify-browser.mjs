@@ -38,6 +38,17 @@ try {
     const filename = 'example-' + id + '.txt';
     await page.locator('#suite').selectOption(id);
     await page.locator('#source').setInputFiles({name:filename,mimeType:'text/plain',buffer:input});
+    if (id === '1') {
+      await page.locator('#upload button').click();
+      await page.locator('#cancel').click();
+      await page.locator('#status').filter({hasText:'отменена'}).waitFor();
+      const uploadRoute = '**/api/files?name=*';
+      await page.route(uploadRoute, route => route.abort('internetdisconnected'));
+      await page.locator('#upload button').click();
+      await page.locator('#status.error').filter({hasText:/fetch|network/i}).waitFor();
+      await page.unroute(uploadRoute);
+      assert.equal(await page.locator('#files li').filter({hasText:filename}).count(),0);
+    }
     const upload = page.waitForRequest(r => r.method() === 'POST' && r.url().includes('/api/files?'));
     await page.locator('#upload button').click();
     const sent = (await upload).postDataBuffer();
@@ -47,6 +58,7 @@ try {
     const row = page.locator('#files li').filter({hasText:filename});
     await row.waitFor({timeout:60000}).catch(async error => { throw new Error(await page.locator('#status').textContent(), {cause:error}); });
     if (id === '1') {
+      if (process.env.REPORT_SCREENSHOT) await page.screenshot({path:process.env.REPORT_SCREENSHOT});
       await page.locator('#key').setInputFiles({name:'wrong.key',mimeType:'application/octet-stream',buffer:Buffer.alloc(32)});
       await row.getByText('Скачать').click();
       await page.locator('#status').filter({hasText:'Проверьте ключ'}).waitFor();
@@ -79,6 +91,7 @@ try {
   assert.equal(checked,true);
   console.log('Four profiles, wrong key, authenticated headers, block boundaries, 16 MiB and mobile layout passed.');
 } finally { await browser.close(); server?.kill(); }
+
 
 
 

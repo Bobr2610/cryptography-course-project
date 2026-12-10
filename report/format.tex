@@ -1,0 +1,18 @@
+\usepackage[left=20mm,right=15mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage[russian]{babel}
+\usepackage{amsmath,setspace,titlesec,indentfirst}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.15}
+\setlength{\parindent}{1.25cm}
+\titleformat{\section}{\raggedright\bfseries\fontsize{16}{24}\selectfont}{\thesection}{.6em}{}
+\titleformat{\subsection}{\raggedright\bfseries\fontsize{16}{24}\selectfont}{\thesubsection}{.6em}{}
+\makeatletter
+\long\def\@makecaption#1#2{\vskip 6pt{\fontsize{12}{14}\selectfont\itshape
+\def\tabletype{table}\ifx\@captype\tabletype\raggedright\else\centering\fi
+#1. #2\par}\vskip 6pt}
+\makeatother
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\setcounter{tocdepth}{2}

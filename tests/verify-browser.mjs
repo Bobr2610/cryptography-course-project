@@ -1,4 +1,3 @@
-// Run from the repository root after the release build and npm ci.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';

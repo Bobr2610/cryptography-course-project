@@ -17,7 +17,6 @@ internal static class MagentaTransform
         return table;
     }
 
-    // One P permutation combines the eight pairs from opposite halves.
     internal static void Permute(ReadOnlySpan<byte> source, Span<byte> result)
     {
         for (int i = 0; i < 8; i++)
@@ -38,7 +37,6 @@ internal static class MagentaTransform
         }
     }
 
-    // E(3) from equations 6–7, applied to right || round key.
     internal static void ApplyRound(ReadOnlySpan<byte> input, Span<byte> left)
     {
         Span<byte> state = stackalloc byte[16];

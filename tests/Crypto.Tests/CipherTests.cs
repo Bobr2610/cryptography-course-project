@@ -3,9 +3,6 @@ using NUnit.Framework;
 
 public class CipherTests
 {
-    // MAGENTA submission vectors, transcribed at
-    // https://hawkynt.github.io/Cipher/docs/algorithms/block-ciphers/magenta.html
-    // RC5-32/12/16 examples from Rivest, RC5.pdf, p. 12, little-endian words.
     [TestCase(1,"fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0","000102030405060708090a0b0c0d0e0f","0909105491f0ef3d363eae828a504e2b")]
     [TestCase(2,"800000000000000000000000000000000000000000000000","00000000000000000000000000000000","588ebee01ddf366998f50d3ff58beaec")]
     [TestCase(3,"8000000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000000000","9a199e39c2df1f1c17cea243f8e5147e")]

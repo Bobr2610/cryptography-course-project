@@ -1,46 +1,41 @@
-# Variant 23 · Encrypted file storage
+# Cryptography course project · Variant 23
 
-A JavaScript website encrypts files locally with MAGENTA or RC5. An ASP.NET Core console server authenticates users and stores encrypted files in SQLite.
+This submission implements the “good” grade assignment. A JavaScript web client encrypts and decrypts files locally using student-written C# implementations of MAGENTA and RC5. An ASP.NET Core console application provides the authenticated HTTP API and stores encrypted files in SQLite.
 
-## Run on Windows
+[Explanatory note (PDF)](report/main.pdf) · [LaTeX source](report/main.tex)
 
-Install the .NET 10 SDK and the wasm-tools workload. From the repository directory run these PowerShell commands.
+## Run the application
+
+On Windows, install the .NET 10 SDK. Run the following in PowerShell from the repository root. The workload and HTTPS certificate setup are needed once per development machine.
 
     dotnet workload install wasm-tools
-    .\build.ps1
     dotnet dev-certs https --trust
+    .\build.ps1
     dotnet run --no-build -c Release --project src/Server -- --urls https://localhost:7183
 
-Open https://localhost:7183 in Edge or Chrome. The first build restores SQLite and generates the browser runtime. The server creates its database under src/Server/data. Set DataDirectory to use a different directory.
+Open https://localhost:7183 in Chrome or Edge. Create an account and generate a key file in the browser. The same key file is required to download and decrypt uploaded files after signing in again. The file list shows the path relative to the user's virtual root and the encrypted size in bytes. The plaintext limit is 16 MiB per file.
 
-## Defense walkthrough
+## Assignment coverage
 
-1. Create an account with a password of at least eight characters.
-2. Generate a key and keep the downloaded .key file. It contains 32 random bytes.
-3. Select a file and a cipher profile. Upload the encrypted file. The list shows the stored path and ciphertext size.
-4. Sign out and sign back in. Import the saved key and download the file. Compare the original and restored files with Get-FileHash.
-5. Repeat with the other cipher, try a different key, then delete the file. Sign in as a second user to check ownership.
+| Task | Implementation | Source |
+|---|---|---|
+| 1. Two block ciphers | MAGENTA with 128-, 192- and 256-bit keys and RC5-32/12/16 implement a common single-block interface. | [Cipher library](src/Crypto) |
+| 2. Console server | Registration with unique logins and hashed passwords, bearer-token sign-in, and owner-scoped list, upload, download and deletion. | [Server](src/Server) |
+| 4. Interactive client | Browser forms, local key generation/import, asynchronous transfers, cancellation and error handling. A worker runs the C# cipher core through WebAssembly. | [Client modules](src/Server/wwwroot/js) and [C# entry point](src/Web/Program.cs) |
 
-## Find a change
+Each upload gets a random salt and IV. HKDF-SHA256 derives distinct encryption and authentication keys. The client verifies HMAC-SHA256 over the header and ciphertext before decryption. The server sees the display name and encrypted size. Its SQLite database is created under src/Server/data by default.
 
-| Change | Entry point |
-|---|---|
-| Cipher rounds, subkeys, byte order | src/Crypto |
-| Browser entry point for C# | src/Web/Program.cs |
-| Profile selector, key file, envelope, worker | src/Server/wwwroot/js |
-| Account rules, session lifetime | AccountEndpoints.cs and AccountStore.cs |
-| File size and names | FilePolicy.cs |
-| API routes and ownership | FileEndpoints.cs |
-| Schema and persistence | Database.cs and FileStore.cs |
-| Report layout | report/format.tex |
+## Reproduce the checks
 
-The browser derives separate encryption and authentication keys from the master key and a random salt. A worker runs CBC with a fresh IV, and the client verifies HMAC-SHA256 before decrypting. File names and stored sizes are visible to the server. These historical ciphers implement the course specification.
-
-## Verify
+After building the application, run the commands below from the repository root. The API tests use Node.js 24 with node:sqlite. The browser suite also requires installed Chrome and the Playwright development dependency. Both suites start their own loopback server and use a temporary database.
 
     dotnet test tests/Crypto.Tests
+    node tests/verify-api.mjs
+    npm ci
+    node tests/verify-browser.mjs
 
-After the release build, run node tests/verify-api.mjs for ownership, concurrency and restart checks. For the browser suite, install Node.js and Chrome, run npm ci and then node tests/verify-browser.mjs. Each suite launches a local server with a temporary database. It registers a disposable account, imports a downloaded key, verifies each supported profile byte for byte and deletes the test files.
+The cipher tests check published ciphertexts, all 256 entries of the MAGENTA substitution table and intermediate round values. RC5 examples come from Rivest's paper, appendix p. 12. The MAGENTA fixtures use the AES submission vectors reproduced in the [vector catalogue](https://hawkynt.github.io/Cipher/docs/algorithms/block-ciphers/magenta.html).
 
-Compile report/main.tex twice with XeLaTeX from report/. Set the official student details in report/details.tex before printing.
+API tests cover registration races, expired tokens, ownership, size limits and persistence after restart. Browser tests cover all four profiles, wrong keys, altered headers, network loss, cancellation, and byte-for-byte recovery.
 
+To rebuild the explanatory note, run XeLaTeX twice on main.tex from the report directory with Times New Roman and Consolas installed.

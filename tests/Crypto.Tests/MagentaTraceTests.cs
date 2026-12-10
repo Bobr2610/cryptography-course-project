@@ -22,7 +22,6 @@ public class MagentaTraceTests
     [Test]
     public void MatchesPaperEquationsForAscendingBytes()
     {
-        // Independent trace from polynomial division and equations 1–7.
         var input = Convert.FromHexString("000102030405060708090a0b0c0d0e0f");
         var permutation = new byte[16];
         MagentaTransform.Permute(input, permutation);

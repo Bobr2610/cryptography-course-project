@@ -58,8 +58,8 @@ try {
   assert.notEqual(passwordHashes[0].hash,passwordHashes[1].hash);
   for (const {hash} of passwordHashes) {
     const record = Buffer.from(hash,'base64');
-    assert.equal(record[0],1); // Identity V3
-    assert.ok(record.readUInt32BE(9) >= 16); // salt length
+    assert.equal(record[0],1);
+    assert.ok(record.readUInt32BE(9) >= 16);
     assert.ok(record.length >= 13 + record.readUInt32BE(9) + 16);
   }
   const digest = createHash('sha256').update(Buffer.from(second,'hex')).digest();

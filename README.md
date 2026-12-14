@@ -42,5 +42,5 @@ The browser derives separate encryption and authentication keys from the master 
 
 After the release build, run node tests/verify-api.mjs for ownership, concurrency and restart checks. For the browser suite, install Node.js and Chrome, run npm ci and then node tests/verify-browser.mjs. Each suite launches a local server with a temporary database. It registers a disposable account, imports a downloaded key, verifies each supported profile byte for byte and deletes the test files.
 
-Compile report/main.tex twice with XeLaTeX from report/. Set the official student details and repository URI in report/details.tex before printing.
+Compile report/main.tex twice with XeLaTeX from report/. Set the official student details in report/details.tex before printing.
 

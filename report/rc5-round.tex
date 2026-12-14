@@ -1,0 +1,41 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\fontsize{12}{14}\selectfont,
+ wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
+ part/.style={draw,minimum height=.72cm,minimum width=2.3cm,inner sep=1pt}]
+\fill[black!5] (-.45,-.8) rectangle (14.65,12.8);
+\foreach \x/\word in {4/A,9/B}{
+ \node[part] (in\word) at (\x,0) {$\word_{i-1}$};
+ \node[part] (out\word) at (\x,12) {$\word_i$};
+}
+\node at (13,0) {Подключи};
+\foreach \x/\y/\word/\key in {4/1.6/A/{2i},9/7/B/{2i+1}}{
+ \begin{scope}[shift={(\x,\y)}]
+ \node[draw,circle,minimum size=5.6mm,inner sep=0pt] (xor\word) at (0,0) {};
+ \draw (-.28,0)--(.28,0) (0,-.28)--(0,.28);
+ \node[part] (rot\word) at (0,1.55) {$\operatorname{ROL}$};
+ \node[draw,minimum size=5.6mm,inner sep=0pt] (sum\word) at (0,3.1) {};
+ \draw (-.19,3.1)--(.19,3.1) (0,2.91)--(0,3.29);
+ \draw[wire] (xor\word.south)--(rot\word.north);
+ \draw[wire] (rot\word.south)--(sum\word.north);
+ \end{scope}
+ \node[part] (key\word) at (13,\y+3.1) {$S_{\key}$};
+ \draw[decorate,decoration={brace,amplitude=5pt}] (2.65,\y+3.7)--(2.65,\y-.6)
+ node[midway,left=7pt,align=center]{Вычисление\\$\word_i$};
+}
+\draw[wire] (inA)--(xorA);
+\draw[wire] (inB)--(xorB);
+\draw[wire] (sumA)--(outA);
+\draw[wire] (sumB)--(outB);
+\draw[wire,preaction={draw=black!5,line width=3pt,-}] (keyA.west)--(sumA.east);
+\draw[wire] (keyB.west)--(sumB.east);
+\foreach \x/\y/\word/\arg in {9/1.6/A/{B_{i-1}},4/7/B/{A_i}}{
+ \fill (\x,\y) circle[radius=1.6pt] (\x,\y+1.55) circle[radius=1.6pt];
+ \draw[wire] (\x,\y)--node[above]{$\arg$}(xor\word);
+ \draw[wire] (\x,\y+1.55)--node[above]{$\arg\bmod 32$}(rot\word);
+}
+\node[right] at (4,5.75) {$A_i$};
+\node[right] at (9,5.75) {$B_{i-1}$};
+\end{tikzpicture}
+\caption{Раунд RC5. Обновление $A$ и использование нового значения при вычислении $B$}\label{rc5round}
+\end{figure}

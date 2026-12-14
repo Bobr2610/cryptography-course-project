@@ -1,0 +1,40 @@
+\subsection{Реализация RC5}
+В \texttt{Rc5KeySchedule.Expand} массив \texttt{words} содержит четыре слова ключа, а \texttt{schedule} --- 26 подключей. Переменные \texttt{a} и \texttt{b} соответствуют накопителям $u$ и $v$ из~\eqref{mix}. Индексы возвращаются к нулю через 26 и четыре шага соответственно.
+\begin{snippet}{Смешивание ключа и подключей в Rc5KeySchedule.Expand}
+\begin{verbatim}
+uint a = 0, b = 0;
+for (int step = 0; step < 3 * schedule.Length; step++)
+{
+    int i = step % schedule.Length, j = step % words.Length;
+    a = schedule[i] = BitOperations.RotateLeft(
+        unchecked(schedule[i] + a + b), 3);
+    b = words[j] = BitOperations.RotateLeft(
+        unchecked(words[j] + a + b), (int)(a + b));
+}
+\end{verbatim}
+\end{snippet}
+Метод \texttt{Rc5Cipher.Encrypt} читает два слова типа \texttt{uint} с помощью \texttt{BinaryPrimitives.ReadUInt32LittleEndian} и прибавляет начальные подключи. В этом методе \texttt{a} и \texttt{b} уже обозначают слова блока. Порядок двух присваиваний повторяет формулу~\eqref{rcround}.
+\begin{snippet}{Основной цикл Rc5Cipher.Encrypt}
+\begin{verbatim}
+for (int i = 1; i <= Rc5KeySchedule.Rounds; i++)
+{
+    a = BitOperations.RotateLeft(a ^ b, (int)b)
+        + schedule[2 * i];
+    b = BitOperations.RotateLeft(b ^ a, (int)a)
+        + schedule[2 * i + 1];
+}
+\end{verbatim}
+\end{snippet}
+Функция \texttt{BitOperations.RotateLeft} для 32-битного слова использует пять младших битов величины сдвига. В обратном цикле направление сдвига меняется, а первой обновляется переменная \texttt{b}, как в~\eqref{rcback}.
+\begin{snippet}{Обратный цикл Rc5Cipher.Decrypt}
+\begin{verbatim}
+for (int i = Rc5KeySchedule.Rounds; i > 0; i--)
+{
+    b = BitOperations.RotateRight(
+        b - schedule[2 * i + 1], (int)a) ^ a;
+    a = BitOperations.RotateRight(
+        a - schedule[2 * i], (int)b) ^ b;
+}
+\end{verbatim}
+\end{snippet}
+В конце \texttt{Decrypt} вычитает \texttt{schedule[0]} и \texttt{schedule[1]}. При нулевом 16-байтном ключе RC5 преобразует восемь нулевых байтов в \texttt{21 A5 DB EE 15 4B 8F 6D}~\cite{rc5}.

@@ -1,0 +1,22 @@
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small]
+\foreach \x/\title in {0/Браузер,7/API,13/SQLite}{
+\node[box] at (\x,0) {\title};
+\draw[dashed] (\x,-.45)--(\x,-11.4);}
+\foreach \a/\b/\y/\msg in {
+0/7/1/{POST /api/sessions},
+7/13/2/Поиск логина,
+13/7/3/Хеш и номер записи,
+7/13/4/Запись хеша токена,
+7/0/5/Токен и срок действия,
+0/7/6/{GET /api/files/\{id\} с токеном},
+7/13/7/Проверка сеанса,
+13/7/8/Номер владельца,
+7/13/9/Поиск по owner и id,
+13/7/10/Тело записи,
+7/0/11/Контейнер}{
+\draw[flow] (\a,-\y)--node[above]{\msg}(\b,-\y);}
+\end{tikzpicture}
+\caption{Обмен при входе и скачивании по известному идентификатору}
+\label{sequence}
+\end{figure}

@@ -1,0 +1,40 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=-.91cm,font=\fontsize{12}{14}\selectfont,
+ wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
+ part/.style={draw,minimum height=.72cm,minimum width=2.15cm,inner sep=1pt}]
+\fill[black!5] (0,0) rectangle (15.1,13.4);
+\draw[black!35] (.45,6.7)--(14.65,6.7);
+\foreach \dy/\title/\inputword/\outputword/\func/\opY/\boxY/\tap in
+ {0/Шифрование/P/C/E/2.75/4.15/5.05,6.7/Расшифрование/C/P/D/4.15/2.75/1.85}{
+ \begin{scope}[shift={(0,\dy)}]
+ \node at (7.55,.47) {\textbf{\title}};
+ \node[part] (iv) at (1.62,\opY) {$C_0=\mathrm{IV}$};
+ \foreach \i/\x in {1/4.2,2/8.65,3/13.1}{
+  \node[part] (in) at (\x,1.15) {$\inputword_{\i}$};
+  \node[part] (out) at (\x,5.75) {$\outputword_{\i}$};
+  \node[part] (cipher) at (\x,\boxY) {$\func_K$};
+  \node[draw,circle,minimum size=5.6mm,inner sep=0pt] (xor) at (\x,\opY) {};
+  \draw (\x-.28,\opY)--(\x+.28,\opY) (\x,\opY-.28)--(\x,\opY+.28);
+  \ifnum\i=1
+   \draw[wire] (iv.east)--(xor.west);
+  \else
+   \pgfmathtruncatemacro{\prev}{\i-1}
+   \fill (\x-4.45,\tap) circle[radius=1.6pt];
+   \draw[wire] (\x-4.45,\tap)--(\x-2.23,\tap)--node[left]{$C_{\prev}$}(\x-2.23,\opY)--(xor.west);
+  \fi
+  \ifdim\dy pt=0pt
+   \draw[wire] (in)--(xor);
+   \draw[wire] (xor)--(cipher);
+   \draw[wire] (cipher)--(out);
+  \else
+   \draw[wire] (in)--(cipher);
+   \draw[wire] (cipher)--(xor);
+   \draw[wire] (xor)--(out);
+  \fi
+ }
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Шифрование и расшифрование трёх блоков в режиме CBC}\label{cbc-flow}
+\end{figure}

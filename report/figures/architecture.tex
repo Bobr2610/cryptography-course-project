@@ -1,0 +1,17 @@
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small]
+\node[box,text width=5.8cm] (ui) at (0,0) {Браузер\\Форма загрузки, app.js};
+\node[box,text width=6.4cm] (worker) at (8,0) {Web Worker\\crypto-worker.js, envelope.js};
+\node[box,text width=6.4cm] (core) at (8,-2.3) {Web Crypto: HKDF, HMAC\\WebAssembly: CBC, MAGENTA, RC5};
+\node[box,text width=5.8cm] (api) at (0,-5) {ASP.NET Core\\FileEndpoints, AccountStore};
+\node[box,text width=6.4cm] (store) at (8,-5) {FileStore\\SQLite, таблица files};
+\draw[flow] (ui) -- (worker);
+\draw[flow] (worker) -- (core);
+\draw[flow] (ui) -- node[right,align=left]{HTTPS\\токен и контейнер} (api);
+\draw[flow] (api) -- (store);
+\draw[dashed] (-3.3,-3.65) -- (11.5,-3.65);
+\node[anchor=east] at (11.5,-3.4) {Клиент};
+\node[anchor=east] at (11.5,-4) {Сервер};
+\end{tikzpicture}
+\caption{Компоненты комплекса и граница передачи данных}\label{arch}
+\end{figure}

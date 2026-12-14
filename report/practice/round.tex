@@ -1,0 +1,48 @@
+\subsection{Вычисление раундовой функции MAGENTA}
+Метод \texttt{TransformT} четырежды вызывает \texttt{Permute}. В методе \texttt{ApplyRound} буфер \texttt{input} сохраняет исходный $X$, а \texttt{state} последовательно принимает значения $Y_1$, $Y_2$ и $Y_3$ из~\eqref{states}.
+\begin{snippet}{Три этапа и изменение левой половины в ApplyRound}
+\begin{verbatim}
+for (int step = 0; step < 3; step++)
+{
+    TransformT(state);
+    for (int i = 0; i < 8; i++)
+    {
+        next[i] = (byte)(input[i] ^ state[2 * i]);
+        next[8 + i] = (byte)(input[8 + i] ^ state[2 * i + 1]);
+    }
+    if (step < 2) next.CopyTo(state);
+}
+for (int i = 0; i < 8; i++) left[i] ^= state[2 * i];
+\end{verbatim}
+\end{snippet}
+
+\begin{table}[h]\centering
+
+\caption{Промежуточные значения для входа с возрастающими байтами}
+\begin{tabular}{@{}ll@{}}
+Величина & Байты в шестнадцатеричной записи\\\hline
+$X$ & \texttt{000102030405060708090a0b0c0d0e0f}\\
+$\Pi(X)$ & \texttt{ffcac68776c96c080de3054b1632e5e7}\\
+$Y_1$ & \texttt{1facd99192c452795564aaf57d0fc5b9}\\
+$Y_2$ & \texttt{4e086fded1282687fe01bee939d7e92e}\\
+$Y_3$ & \texttt{de5236170434bbb6b3beef744ff5cfac}\\
+$E^{(3)}(X)$ & \texttt{de3604bbb3ef4fcf}
+\end{tabular}
+
+\end{table}
+
+
+В начале $Y_3$ стоят байты \texttt{de 52 36 17}. В результат попадают \texttt{de} и \texttt{36}. При нулевой левой половине XOR даёт саму маску, что и проверяет тест \texttt{MagentaTraceTests}.
+\begin{snippet}{Прямое преобразование блока в MagentaCipher.Encrypt}
+\begin{verbatim}
+Span<byte> input = stackalloc byte[16];
+foreach (int index in schedule)
+{
+    block[8..].CopyTo(input);
+    material.AsSpan(8 * index, 8).CopyTo(input[8..]);
+    MagentaTransform.ApplyRound(input, block[..8]);
+    Swap(block);
+}
+\end{verbatim}
+\end{snippet}
+Вызов \texttt{Swap} завершает раунд~\eqref{round}. Порядок подключей симметричен, поэтому для расшифрования достаточно поменять половины местами до и после вызова \texttt{Encrypt}.

@@ -1,0 +1,38 @@
+\subsection{Общий интерфейс и подстановка MAGENTA}
+В библиотеке \texttt{src/Crypto} равенству~\eqref{block} соответствуют два метода. Метод \texttt{Encrypt} заменяет входной блок результатом $E_K$, а \texttt{Decrypt} выполняет $D_K$. Размер участка памяти задаёт свойство \texttt{BlockSize}.
+\begin{snippet}{Контракт IBlockCipher для обработки одного блока}
+\begin{verbatim}
+public interface IBlockCipher
+{
+    int BlockSize { get; }
+    void Encrypt(Span<byte> block);
+    void Decrypt(Span<byte> block);
+}
+\end{verbatim}
+\end{snippet}
+Тип \texttt{Span<byte>} позволяет передать участок массива без копирования его в новый массив. Для MAGENTA этот участок содержит 16 байт. При создании таблицы $f$ единица соответствует многочлену $x^0$. Каждый сдвиг на один разряд влево умножает текущее значение на $x$.
+\begin{snippet}{Заполнение таблицы подстановки в MagentaTransform}
+\begin{verbatim}
+var table = new byte[256];
+int value = 1;
+for (int i = 0; i < 255; i++)
+{
+    table[i] = (byte)value;
+    value <<= 1;
+    if (value >= 256) value ^= 0x165;
+}
+return table;
+\end{verbatim}
+\end{snippet}
+Если после сдвига установлен девятый бит, XOR с \texttt{0x165} выполняет приведение по многочлену из раздела~\ref{mag}. Элемент с индексом 255 остаётся нулевым. Метод \texttt{Permute} использует готовую таблицу для обеих частей равенства~\eqref{perm}.
+\begin{snippet}{Обработка пар байтов в методе Permute}
+\begin{verbatim}
+for (int i = 0; i < 8; i++)
+{
+    byte x = source[i], y = source[i + 8];
+    result[2 * i] = F[x ^ F[y]];
+    result[2 * i + 1] = F[y ^ F[x]];
+}
+\end{verbatim}
+\end{snippet}
+Рассмотрим тестовый вход из байтов от \texttt{00} до \texttt{0F}. Для первой пары $a=\mathtt{00}$, $d=\mathtt{08}$. Из таблицы $f(\mathtt{08})=\mathtt{65}$ и $f(\mathtt{00})=\mathtt{01}$. Поэтому первый байт равен $f(\mathtt{65})=\mathtt{FF}$, а второй --- $f(\mathtt{09})=\mathtt{CA}$. Это первые два байта результата одной перестановки.

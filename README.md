@@ -2,7 +2,7 @@
 
 This submission implements the “good” grade assignment. A JavaScript web client encrypts and decrypts files locally using student-written C# implementations of MAGENTA and RC5. An ASP.NET Core console application provides the authenticated HTTP API and stores encrypted files in SQLite.
 
-[Explanatory note (PDF)](report/main.pdf) · [LaTeX source](report/main.tex)
+[Explanatory note (PDF)](report/Курсовой_проект_по_криптографии_Седов_М.А._М8О-316БВ-24.pdf) · [LaTeX source](report/Курсовой_проект_по_криптографии_Седов_М.А._М8О-316БВ-24.tex)
 
 ## Run the application
 
@@ -38,4 +38,4 @@ The cipher tests check published ciphertexts, all 256 entries of the MAGENTA sub
 
 API tests cover registration races, expired tokens, ownership, size limits and persistence after restart. Browser tests cover all four profiles, wrong keys, altered headers, network loss, cancellation, and byte-for-byte recovery.
 
-To rebuild the explanatory note, run XeLaTeX twice on main.tex from the report directory with Times New Roman and Consolas installed.
+To rebuild the explanatory note, run XeLaTeX twice on Курсовой_проект_по_криптографии_Седов_М.А._М8О-316БВ-24.tex from the report directory with Times New Roman and Consolas installed.

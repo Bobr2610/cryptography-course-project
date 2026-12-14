@@ -1,0 +1,14 @@
+\major{Приложение А. Исходный код}
+\noindent Репозиторий доступен по ссылке и QR-коду на рисунке~\ref{qr}.\par
+\noindent{\small\url{https://github.com/Bobr2610/cryptography-course-project}}\par
+\begin{figure}[h]\centering
+\includegraphics[width=52mm]{repository.png}
+\caption{QR-код репозитория курсового проекта}\label{qr}
+\end{figure}
+
+\subsection*{Расположение исходных текстов}
+В каталоге \texttt{src/Crypto} находятся интерфейс \texttt{IBlockCipher}, реализации MAGENTA и RC5 и класс \texttt{CbcTransform}. Метод, который связывает библиотеку шифров с браузером, определён в \texttt{src/Web/Program.cs}.
+
+Каталог \texttt{src/Server} содержит серверное приложение, обработчики запросов и классы доступа к SQLite. В его подкаталоге \texttt{wwwroot/js} находятся модули JavaScript. Функции \texttt{seal} и \texttt{open} в \texttt{envelope.js} отвечают за формирование и проверку контейнера.
+
+Тесты блочных шифров находятся в \texttt{tests/Crypto.Tests}. В каталоге \texttt{tests} также расположены сценарии проверки API и браузера. Команды для их запуска приведены в разделе~\ref{start}.

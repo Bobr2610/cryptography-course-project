@@ -1,0 +1,37 @@
+\subsection{Обработка контейнера в браузере}
+Метод \texttt{CbcTransform.Apply} обрабатывает уже дополненный массив. Для исходного файла длиной 16 байт массив занимает 32 байта в случае MAGENTA и 24 байта в случае RC5. Длина вектора должна равняться \texttt{BlockSize}, а длина массива должна быть кратна этому значению. В начале цикла \texttt{previous} содержит IV.
+\begin{snippet}{Обновление состояния CBC в CbcTransform.Apply}
+\begin{verbatim}
+var block = data.Slice(offset, size);
+if (decrypt)
+{
+    block.CopyTo(saved);
+    cipher.Decrypt(block);
+    Xor(block, previous);
+    saved.CopyTo(previous);
+}
+else
+{
+    Xor(block, previous);
+    cipher.Encrypt(block);
+    block.CopyTo(previous);
+}
+\end{verbatim}
+\end{snippet}
+При шифровании \texttt{block} после вызова \texttt{Encrypt} содержит $C_i$. При расшифровании вызов \texttt{Decrypt} перезаписывает этот участок памяти. Поэтому перед вызовом копия $C_i$ помещается в \texttt{saved}. В обеих ветвях к началу следующей итерации \texttt{previous} содержит именно $C_i$.
+
+В функции \texttt{open} модуля \texttt{envelope.js} переменная \texttt{start} указывает на начало шифротекста, а \texttt{end} --- на начало метки. До вызова \texttt{transform} проверяются структура контейнера и подлинность данных.
+\begin{snippet}{Проверка подлинности и снятие дополнения в функции open}
+\begin{verbatim}
+const authentic = await crypto.subtle.verify(
+  'HMAC', keys.mac, input.slice(end), input.slice(0, end));
+if (!authentic) throw invalid();
+const plain = transform(spec.id, keys.cipher,
+  input.slice(ivStart, start), input.slice(start, end), true);
+const count = plain.at(-1);
+if (count < 1 || count > spec.block ||
+    !plain.slice(-count).every(b => b === count)) throw invalid();
+return plain.slice(0, plain.length - count);
+\end{verbatim}
+\end{snippet}
+Значение последнего байта задаёт число удаляемых байтов. Проверка \texttt{every} требует, чтобы каждый из них был равен этому числу. Только после проверки браузер возвращает исходные байты файла.

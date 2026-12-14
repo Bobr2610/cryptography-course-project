@@ -1,19 +1,54 @@
-\usepackage[left=20mm,right=15mm,top=15mm,bottom=15mm]{geometry}
-\usepackage{graphicx,fontspec}
+\usepackage[left=20mm,right=15mm,top=15mm,bottom=15mm,footskip=9mm]{geometry}
+\usepackage{fontspec,graphicx}
 \setmainfont{Times New Roman}
 \setmonofont{Consolas}
 \usepackage[russian]{babel}
-\usepackage{amsmath,setspace,titlesec,indentfirst}
+\usepackage{amsmath,unicode-math}
+\setmathfont{Cambria Math}
+\setlength{\abovedisplayskip}{8pt}
+\usepackage{setspace,titlesec,indentfirst,tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
 \usepackage[hidelinks]{hyperref}
 \setstretch{1.15}
 \setlength{\parindent}{1.25cm}
-\titleformat{\section}{\raggedright\bfseries\fontsize{16}{24}\selectfont}{\thesection}{.6em}{}
-\titleformat{\subsection}{\raggedright\bfseries\fontsize{16}{24}\selectfont}{\thesubsection}{.6em}{}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newcommand{\major}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+\titleformat{\section}{\raggedright\bfseries\setstretch{1}\fontsize{16}{24}\selectfont}{\thesection}{.6em}{}
+\titleformat{\subsection}{\raggedright\bfseries\setstretch{1}\fontsize{16}{24}\selectfont}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing{\subsection}{0pt}{10pt}{6pt}
 \makeatletter
-\long\def\@makecaption#1#2{\vskip 6pt{\fontsize{12}{14}\selectfont\itshape
+\renewcommand{\l@section}[2]{\addvspace{4pt}\begingroup\bfseries\@dottedtocline{1}{0pt}{1.6em}{#1}{#2}\endgroup}
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.6em}{2.6em}}
+\long\def\@makecaption#1#2{\vskip 5pt{\setstretch{1}\fontsize{12}{14}\selectfont\itshape
 \def\tabletype{table}\ifx\@captype\tabletype\raggedright\else\centering\fi
-#1. #2\par}\vskip 6pt}
+#1. #2\par}\vskip 5pt}
 \makeatother
-\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}\renewcommand{\refname}{Список использованных источников}}
 \setcounter{tocdepth}{2}
-
+\newcounter{snippet}
+\newsavebox{\snippetbody}
+\newenvironment{snippet}[1]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+  \setstretch{1}\fontsize{12}{14}\selectfont
+  \refstepcounter{snippet}%
+  {\raggedright\itshape Листинг \thesnippet. #1\par}
+  \smallskip
+  \setlength{\fboxrule}{.45pt}%
+  \setlength{\fboxsep}{6pt}%
+  \begin{lrbox}{\snippetbody}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxrule-2\fboxsep\relax}
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\fcolorbox{black!48}{black!3}{\usebox{\snippetbody}}%
+  \end{minipage}\par\smallskip
+}
+\tikzset{box/.style={draw,rounded corners=2pt,align=center,inner sep=6pt,fill=black!3},flow/.style={-{Stealth},thick}}
+\newcommand{\shot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\let\originalnormalsize\normalsize
+\renewcommand{\normalsize}{\originalnormalsize\fontsize{14}{17}\selectfont}
+\AtBeginDocument{\normalsize}

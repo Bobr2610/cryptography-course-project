@@ -1,0 +1,32 @@
+\subsection{Реализация сетевых запросов}
+Клиент передаёт реквизиты учётной записи в формате JSON. Для хранения логина сервер удаляет пробелы по краям, нормализует Unicode и приводит строку к верхнему регистру. При регистрации допустимы логин длиной от 1 до 64 символов и пароль от 8 до 256 символов. Хеш пароля формирует класс \texttt{PasswordHasher}.
+
+После входа сервер возвращает 32 случайных байта в виде 64 шестнадцатеричных символов. Для запросов к файлам фильтр маршрутов вызывает \texttt{AccountStore.Owner}. Если токен отсутствует или срок сеанса истёк, сервер возвращает HTTP 401~\cite{http}.
+
+\begin{table}[h]\centering
+
+\caption{Запросы клиента к серверу и успешные ответы}
+\begin{tabular}{@{}llp{6.5cm}@{}}
+Метод & Маршрут & Ответ\\\hline
+POST & \texttt{/api/accounts} & 201, запись создана\\
+POST & \texttt{/api/sessions} & 200, токен и срок действия\\
+GET & \texttt{/api/settings} & 200, лимит исходного файла\\
+GET & \texttt{/api/files} & 200, массив записей\\
+POST & \texttt{/api/files?name=demo.txt} & 201, сведения о файле\\
+GET & \texttt{/api/files/\{id\}} & 200, двоичный контейнер\\
+DELETE & \texttt{/api/files/\{id\}} & 204, запись удалена
+\end{tabular}
+
+\end{table}
+
+Для добавления файла клиент передаёт имя в строке запроса, а контейнер --- в теле запроса. Сервер читает данные асинхронно порциями до 65\,536 байт и перед записью проверяет отмену. Обращения к SQLite выполняются синхронно.
+\begin{snippet}{Выборка файла по владельцу и идентификатору в FileStore.Read}
+\begin{verbatim}
+command.CommandText =
+    "SELECT body FROM files WHERE owner=$owner AND id=$id";
+command.Parameters.AddWithValue("$owner", owner);
+command.Parameters.AddWithValue("$id", id);
+return command.ExecuteScalar() as byte[];
+\end{verbatim}
+\end{snippet}
+В этом запросе значение \texttt{owner} поступает из сеанса, а \texttt{id} --- из адреса запроса. Если хотя бы одно условие не выполняется, выборка пуста. И для отсутствующего файла, и для файла другого владельца сервер возвращает код 404.

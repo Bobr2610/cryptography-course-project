@@ -1,0 +1,12 @@
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small]
+\node[box,align=left,text width=6cm] (a) at (0,0) {\textbf{accounts}\\id : INTEGER (PK)\\login : TEXT (UNIQUE)\\hash : TEXT};
+\node[box,align=left,text width=6.4cm,anchor=north] (s) at (-4,-3) {\textbf{sessions}\\digest : BLOB (PK)\\owner : INTEGER (FK)\\expires : INTEGER};
+\node[box,align=left,text width=6.5cm,anchor=north] (f) at (4,-3) {\textbf{files}\\id : TEXT (PK)\\owner : INTEGER (FK)\\name : TEXT\\normalized : TEXT\\body : BLOB\\UNIQUE (owner, normalized)};
+\draw[flow] (a.south) -- ++(0,-.8) -| (s.north);
+\draw[flow] (a.south) -- ++(0,-.8) -| (f.north);
+\node at (-2,-2.45) {1 к 0…N};
+\node at (2,-2.45) {1 к 0…N};
+\end{tikzpicture}
+\caption{Связи таблиц SQLite по идентификатору владельца}
+\end{figure}

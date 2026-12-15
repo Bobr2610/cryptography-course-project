@@ -1,6 +1,7 @@
 \begin{figure}[h]
 \centering
-\begin{tikzpicture}[x=1cm,y=-.91cm,font=\fontsize{12}{14}\selectfont,
+\resizebox{!}{\CBCHeight}{%
+\begin{tikzpicture}[x=1cm,y=-.91cm,font=\SmallFont,
  wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
  part/.style={draw,minimum height=.72cm,minimum width=2.15cm,inner sep=1pt}]
 \fill[black!5] (0,0) rectangle (15.1,13.4);
@@ -35,6 +36,6 @@
  }
  \end{scope}
 }
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Шифрование и расшифрование трёх блоков в режиме CBC}\label{cbc-flow}
 \end{figure}

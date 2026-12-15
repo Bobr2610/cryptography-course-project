@@ -1,0 +1,39 @@
+\providecommand{\ReportScale}{1}
+\newcommand{\BodySpacing}{1.15}
+\newcommand{\ReportIndent}{1.25cm}
+\newcommand{\ReportSize}[2]{\fontsize{\fpeval{#1*\ReportScale}}{\fpeval{#2*\ReportScale}}\selectfont}
+\newcommand{\BodyFont}{\ReportSize{14}{17}}
+\newcommand{\HeadingFont}{\setstretch{1}\ReportSize{16}{24}\bfseries}
+\newcommand{\SmallFont}{\setstretch{1}\ReportSize{12}{14}}
+\newcommand{\TitleFont}{\setstretch{1}\ReportSize{17}{23}\bfseries}
+\newcommand{\TitleBottomClearance}{2mm}
+\newcommand{\TitleRows}{\renewcommand{\arraystretch}{1.35}}
+\newcommand{\SignatureLine}{\rule{52mm}{.4pt}}
+\newcommand{\QRSize}{52mm}
+\newcommand{\DiagramHeight}{11.8cm}
+\newcommand{\RoundHeight}{11.85cm}
+\newcommand{\CBCHeight}{10.8cm}
+\newcommand{\TableRows}{1.08}
+\newcommand{\TablePadding}{6pt}
+\newcommand{\CaptionSeparator}{.\space}
+\newcommand{\CaptionFont}{\SmallFont\itshape}
+\newcommand{\ReferenceLayout}{%
+  \interlinepenalty=10000
+  \setlength{\itemsep}{.65em}%
+  \setlength{\itemindent}{\dimexpr\ReportIndent-\leftmargin\relax}}
+\newcommand{\LegendIndent}{\hspace*{2em}}
+\newcommand{\ImageSizeRegister}{.39}
+\newcommand{\ImageSizeUpload}{.70}
+\newcommand{\ImageSizeResult}{.61}
+\newcommand{\ImageSizeError}{.58}
+\newcommand{\ReportGeometry}{a4paper,left=20mm,right=15mm,top=15mm,bottom=15mm,footskip=9mm}
+\newcommand{\ReportTypeface}{Times New Roman}
+\newcommand{\CodeTypeface}{Consolas}
+\newcommand{\MathTypeface}{Cambria Math}
+\newcommand{\ParagraphGap}{0pt}
+\newcommand{\DisplayGap}{10pt}
+\newcommand{\EquationRowGap}{5pt}
+\newcommand{\HeadingGap}{10pt}
+\newcommand{\SubheadingGap}{6pt}
+\newcommand{\CaptionGap}{5pt}
+\newcommand{\HeadingStyle}{\raggedright\HeadingFont\hyphenpenalty=10000\exhyphenpenalty=10000\relax}

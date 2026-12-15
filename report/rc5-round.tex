@@ -1,6 +1,7 @@
 \begin{figure}[h]
 \centering
-\begin{tikzpicture}[x=1cm,y=-1cm,font=\fontsize{12}{14}\selectfont,
+\resizebox{!}{\RoundHeight}{%
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\SmallFont,
  wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
  part/.style={draw,minimum height=.72cm,minimum width=2.3cm,inner sep=1pt}]
 \fill[black!5] (-.45,-.8) rectangle (14.65,12.8);
@@ -36,6 +37,6 @@
 }
 \node[right] at (4,5.75) {$A_i$};
 \node[right] at (9,5.75) {$B_{i-1}$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Раунд RC5. Обновление $A$ и использование нового значения при вычислении $B$}\label{rc5round}
 \end{figure}

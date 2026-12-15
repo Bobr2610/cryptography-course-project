@@ -1,5 +1,5 @@
 \subsection{Реализация RC5}
-В \texttt{Rc5KeySchedule.Expand} массив \texttt{words} содержит четыре слова ключа, а \texttt{schedule} --- 26 подключей. Переменные \texttt{a} и \texttt{b} соответствуют накопителям $u$ и $v$ из~\eqref{mix}. Индексы возвращаются к нулю через 26 и четыре шага соответственно.
+В \term{Rc5KeySchedule.Expand} массив \term{words} содержит четыре слова ключа, а \term{schedule} --- 26 подключей. Переменные \term{a} и \term{b} соответствуют накопителям $u$ и $v$ из~\formulas{mix}{mixend}. Индексы возвращаются к нулю через 26 и четыре шага соответственно.
 \begin{snippet}{Смешивание ключа и подключей в Rc5KeySchedule.Expand}
 \begin{verbatim}
 uint a = 0, b = 0;
@@ -13,7 +13,7 @@ for (int step = 0; step < 3 * schedule.Length; step++)
 }
 \end{verbatim}
 \end{snippet}
-Метод \texttt{Rc5Cipher.Encrypt} читает два слова типа \texttt{uint} с помощью \texttt{BinaryPrimitives.ReadUInt32LittleEndian} и прибавляет начальные подключи. В этом методе \texttt{a} и \texttt{b} уже обозначают слова блока. Порядок двух присваиваний повторяет формулу~\eqref{rcround}.
+Метод \term{Rc5Cipher.Encrypt} читает два 32-битных слова младшим байтом вперёд и прибавляет к ним первые два подключа. В этом методе \term{a} и \term{b} уже обозначают слова блока. Порядок двух присваиваний повторяет формулы~\formulas{rcround}{rcroundend}.
 \begin{snippet}{Основной цикл Rc5Cipher.Encrypt}
 \begin{verbatim}
 for (int i = 1; i <= Rc5KeySchedule.Rounds; i++)
@@ -25,7 +25,7 @@ for (int i = 1; i <= Rc5KeySchedule.Rounds; i++)
 }
 \end{verbatim}
 \end{snippet}
-Функция \texttt{BitOperations.RotateLeft} для 32-битного слова использует пять младших битов величины сдвига. В обратном цикле направление сдвига меняется, а первой обновляется переменная \texttt{b}, как в~\eqref{rcback}.
+Функция \term{BitOperations.RotateLeft} для 32-битного слова использует пять младших битов величины сдвига. В обратном цикле направление сдвига меняется, а первой обновляется переменная \term{b}, как в~\formulas{rcback}{rcbackend}.
 \begin{snippet}{Обратный цикл Rc5Cipher.Decrypt}
 \begin{verbatim}
 for (int i = Rc5KeySchedule.Rounds; i > 0; i--)
@@ -37,4 +37,4 @@ for (int i = Rc5KeySchedule.Rounds; i > 0; i--)
 }
 \end{verbatim}
 \end{snippet}
-В конце \texttt{Decrypt} вычитает \texttt{schedule[0]} и \texttt{schedule[1]}. При нулевом 16-байтном ключе RC5 преобразует восемь нулевых байтов в \texttt{21 A5 DB EE 15 4B 8F 6D}~\cite{rc5}.
+В конце \term{Decrypt} вычитает \term{schedule[0]} и \term{schedule[1]}. При нулевом 16-байтном ключе RC5 преобразует восемь нулевых байтов в \term{21 A5 DB EE 15 4B 8F 6D}~\cite{rc5}.

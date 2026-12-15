@@ -1,29 +1,33 @@
-\usepackage[left=20mm,right=15mm,top=15mm,bottom=15mm,footskip=9mm]{geometry}
+\input{settings}
+\usepackage{geometry}
+\expandafter\geometry\expandafter{\ReportGeometry}
 \usepackage{fontspec,graphicx}
-\setmainfont{Times New Roman}
-\setmonofont{Consolas}
+\setmainfont{\ReportTypeface}
+\setmonofont{\CodeTypeface}
 \usepackage[russian]{babel}
 \usepackage{amsmath,unicode-math}
-\setmathfont{Cambria Math}
-\setlength{\abovedisplayskip}{8pt}
+\setmathfont{\MathTypeface}
 \usepackage{setspace,titlesec,indentfirst,tikz}
 \usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
 \usepackage[hidelinks]{hyperref}
-\setstretch{1.15}
-\setlength{\parindent}{1.25cm}
+\urlstyle{same}
+\setstretch{\BodySpacing}
+\pagestyle{plain}
+\setlength{\parskip}{\ParagraphGap}
+\setlength{\parindent}{\ReportIndent}
 \setlength{\emergencystretch}{3em}
 \raggedbottom
 \newcommand{\major}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
-\titleformat{\section}{\raggedright\bfseries\setstretch{1}\fontsize{16}{24}\selectfont}{\thesection}{.6em}{}
-\titleformat{\subsection}{\raggedright\bfseries\setstretch{1}\fontsize{16}{24}\selectfont}{\thesubsection}{.6em}{}
-\titlespacing*{\section}{0pt}{0pt}{10pt}
-\titlespacing{\subsection}{0pt}{10pt}{6pt}
+\titleformat{\section}{\HeadingStyle}{\thesection}{.6em}{}
+\titleformat{\subsection}{\HeadingStyle}{\thesubsection}{.6em}{}
+\titlespacing{\section}{0pt}{0pt}{\HeadingGap}
+\titlespacing{\subsection}{0pt}{\HeadingGap}{\SubheadingGap}
 \makeatletter
 \renewcommand{\l@section}[2]{\addvspace{4pt}\begingroup\bfseries\@dottedtocline{1}{0pt}{1.6em}{#1}{#2}\endgroup}
 \renewcommand{\l@subsection}{\@dottedtocline{2}{1.6em}{2.6em}}
-\long\def\@makecaption#1#2{\vskip 5pt{\setstretch{1}\fontsize{12}{14}\selectfont\itshape
+\long\def\@makecaption#1#2{\vskip\CaptionGap\relax{\CaptionFont
 \def\tabletype{table}\ifx\@captype\tabletype\raggedright\else\centering\fi
-#1. #2\par}\vskip 5pt}
+#1\CaptionSeparator#2\par}\vskip\CaptionGap\relax}
 \makeatother
 \addto\captionsrussian{\renewcommand{\figurename}{Рисунок}\renewcommand{\refname}{Список использованных источников}}
 \setcounter{tocdepth}{2}
@@ -32,9 +36,9 @@
 \newenvironment{snippet}[1]{%
   \par\smallskip\noindent
   \begin{minipage}{\linewidth}
-  \setstretch{1}\fontsize{12}{14}\selectfont
+  \SmallFont
   \refstepcounter{snippet}%
-  {\raggedright\itshape Листинг \thesnippet. #1\par}
+  {\raggedright\CaptionFont Листинг \thesnippet\CaptionSeparator#1\par}
   \smallskip
   \setlength{\fboxrule}{.45pt}%
   \setlength{\fboxsep}{6pt}%
@@ -48,7 +52,30 @@
   \end{minipage}\par\smallskip
 }
 \tikzset{box/.style={draw,rounded corners=2pt,align=center,inner sep=6pt,fill=black!3},flow/.style={-{Stealth},thick}}
-\newcommand{\shot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\newcommand{\shot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2.png}\caption{#3}\label{shot:#2}\end{figure}}
+\newcommand{\TableHead}[1]{\multicolumn{1}{c|}{#1}}
+\newcommand{\FirstHead}[1]{\multicolumn{1}{|c|}{#1}}
+\newenvironment{ReportTable}[2]{%
+  \begin{table}[htbp]\centering\setstretch{1}%
+  \setlength{\tabcolsep}{\TablePadding}\renewcommand{\arraystretch}{\TableRows}%
+  \caption{#1}\label{#2}%
+}{\end{table}}
 \let\originalnormalsize\normalsize
-\renewcommand{\normalsize}{\originalnormalsize\fontsize{14}{17}\selectfont}
-\AtBeginDocument{\normalsize}
+\renewcommand{\normalsize}{\originalnormalsize\BodyFont}
+\AtBeginDocument{%
+  \pagenumbering{arabic}%
+  \normalsize
+  \setlength{\jot}{\EquationRowGap}%
+  \setlength{\abovedisplayskip}{\DisplayGap}%
+  \setlength{\belowdisplayskip}{\DisplayGap}%
+  \setlength{\abovedisplayshortskip}{\DisplayGap}%
+  \setlength{\belowdisplayshortskip}{\DisplayGap}}
+
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcommand{\term}[1]{\textrm{#1}}
+\newcommand{\formulas}[2]{\eqref{#1}--\eqref{#2}}
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother

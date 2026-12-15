@@ -10,9 +10,9 @@
 \newcommand{\TitleRows}{\renewcommand{\arraystretch}{1.35}}
 \newcommand{\SignatureLine}{\rule{52mm}{.4pt}}
 \newcommand{\QRSize}{52mm}
-\newcommand{\DiagramHeight}{11.8cm}
+\newcommand{\DiagramHeight}{10.9cm}
 \newcommand{\RoundHeight}{11.85cm}
-\newcommand{\CBCHeight}{10.8cm}
+\newcommand{\CBCHeight}{9.0cm}
 \newcommand{\TableRows}{1.08}
 \newcommand{\TablePadding}{6pt}
 \newcommand{\CaptionSeparator}{.\space}
@@ -20,7 +20,9 @@
 \newcommand{\ReferenceLayout}{%
   \interlinepenalty=10000
   \setlength{\itemsep}{.65em}%
-  \setlength{\itemindent}{\dimexpr\ReportIndent-\leftmargin\relax}}
+  \setlength{\labelwidth}{0pt}%
+  \setlength{\itemindent}{\dimexpr\ReportIndent-\leftmargin+\labelsep\relax}%
+  \renewcommand{\makelabel}[1]{##1}}
 \newcommand{\LegendIndent}{\hspace*{2em}}
 \newcommand{\ImageSizeRegister}{.39}
 \newcommand{\ImageSizeUpload}{.70}
@@ -31,8 +33,8 @@
 \newcommand{\CodeTypeface}{Consolas}
 \newcommand{\MathTypeface}{Cambria Math}
 \newcommand{\ParagraphGap}{0pt}
-\newcommand{\DisplayGap}{10pt}
-\newcommand{\EquationRowGap}{5pt}
+\newcommand{\DisplayGap}{\baselineskip}
+\newcommand{\EquationRowGap}{\baselineskip}
 \newcommand{\HeadingGap}{10pt}
 \newcommand{\SubheadingGap}{6pt}
 \newcommand{\CaptionGap}{5pt}

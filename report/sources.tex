@@ -3,22 +3,23 @@
 \addcontentsline{toc}{section}{Список использованных источников}
 \begingroup
 \urlstyle{same}
-\newcommand{\onlineinfo}[1]{URL: \url{#1} (дата обращения: 14.12.2026). --- Текст : электронный.}
-\newcommand{\rfcinfo}[3]{--- [S. l.] : RFC Editor, #2. --- #3~p. --- DOI \href{https://doi.org/10.17487/RFC#1}{10.17487/RFC#1}. --- \onlineinfo{https://www.rfc-editor.org/rfc/rfc#1.html}}
+\newcommand{\onlineinfo}[1]{URL: \url{#1} (дата обращения: 14.12.2026).}
+\newcommand{\onlineedition}[2]{\onlineinfo{#1} --- #2. --- Текст : электронный.}
+\newcommand{\rfcinfo}[3]{--- [S. l.] : RFC Editor, #2. --- #3~p. --- \onlineedition{https://www.rfc-editor.org/rfc/rfc#1.html}{DOI \href{https://doi.org/10.17487/RFC#1}{10.17487/RFC#1}}}
 \begin{thebibliography}{99}
 \ReferenceLayout
-\bibitem{paar} Paar, C. Understanding Cryptography : From Established Symmetric and Asym\-met\-ric Ciphers to Post-Quantum Algorithms / Christof Paar, Jan Pelzl, Tim Güneysu. --- 2nd ed. --- Berlin, Heidelberg : Springer, 2024. --- XXI, 543~p. --- ISBN 978-3-662-69007-9. --- DOI 10.1007/978-3-662-69007-9. --- \onlineinfo{https://link.springer.com/book/10.1007/978-3-662-69007-9}
+\bibitem{paar} Paar, C. Understanding Cryptography : From Established Symmetric and Asym\-met\-ric Ciphers to Post-Quantum Algorithms / Christof Paar, Jan Pelzl, Tim Güneysu. --- 2nd ed. --- Berlin, Heidelberg : Springer, 2024. --- XXI, 543~p. --- \onlineedition{https://link.springer.com/book/10.1007/978-3-662-69007-9}{ISBN 978-3-662-69007-9. --- DOI 10.1007/978-3-662-69007-9}
 
 \bibitem{magenta} Jacobson, M. J. The MAGENTA Block Cipher Algorithm~/ M. J. Jacobson, Jr., K. Huber. --- Darmstadt : Deutsche Telekom AG, 1998. --- 18~p. --- Систем. требования: программа для чтения PDF. --- Загл. с титул. экрана. --- Текст : электронный.
 
-\bibitem{rc5} Rivest, R. L. The RC5 Encryption Algorithm / Ronald L. Rivest. --- Текст : электронный // Fast Software Encryption / edited by Bart Preneel. --- Berlin, Heidelberg : Springer, 1995. --- (Lecture Notes in Computer Science ; vol.~1008). --- P.~86--96. --- DOI 10.1007/3-540-60590-8\_7. --- URL: \url{https://link.springer.com/chapter/10.1007/3-540-60590-8_7} (дата обращения: 14.12.2026).
+\bibitem{rc5} Rivest, R. L. The RC5 Encryption Algorithm / Ronald L. Rivest. --- Текст : электронный // Fast Software Encryption / edited by Bart Preneel. --- Berlin, Heidelberg : Springer, 1995. --- (Lecture Notes in Computer Science ; vol.~1008). --- P.~86--96. --- \onlineinfo{https://link.springer.com/chapter/10.1007/3-540-60590-8_7} --- DOI 10.1007/3-540-60590-8\_7.
 
 \bibitem{rc5spec} Baldwin, R. The RC5, RC5-CBC, RC5-CBC-Pad, and RC5-CTS Algorithms~: RFC~2040~/ R. Baldwin, R. Rivest. \rfcinfo{2040}{1996}{29}
 
 \bibitem{cms} Housley, R. Cryptographic Message Syntax (CMS)~: RFC~5652~/ R. Housley. \rfcinfo{5652}{2009}{56}
 
 \pagebreak
-\bibitem{cbc} Dworkin, M. Recommendation for Block Cipher Modes of Operation : Meth\-ods and Techniques : NIST Special Publication 800-38A / Morris Dworkin. --- Gaithersburg, MD : National Institute of Standards and Technology, 2001. --- 66~p. --- DOI 10.6028/NIST.SP.800-38A. --- \onlineinfo{https://csrc.nist.gov/pubs/sp/800/38/a/final}
+\bibitem{cbc} Dworkin, M. Recommendation for Block Cipher Modes of Operation : Meth\-ods and Techniques : NIST Special Publication 800-38A / Morris Dworkin. --- Gaithersburg, MD : National Institute of Standards and Technology, 2001. --- 66~p. --- \onlineedition{https://csrc.nist.gov/pubs/sp/800/38/a/final}{DOI 10.6028/NIST.SP.800-38A}
 
 \bibitem{hkdf} Krawczyk, Hugo. HMAC-based Extract-and-Expand Key Derivation Function (HKDF)~: RFC~5869~/ H. Krawczyk, P. Eronen. \rfcinfo{5869}{2010}{14}
 
@@ -26,6 +27,6 @@
 
 \bibitem{http} Fielding, R. HTTP Semantics~: RFC~9110~/ R. Fielding, M. Nottingham, J. Reschke. \rfcinfo{9110}{2022}{194}
 
-\bibitem{vectors} MAGENTA : Test Vectors. --- Текст : электронный // Cipher : [сайт] / Hawkynt. --- URL: \url{https://hawkynt.github.io/Cipher/docs/algorithms/block-ciphers/magenta.html} (дата обращения: 14.12.2026).
+\bibitem{vectors} MAGENTA : Test Vectors. --- Текст : электронный // Cipher : [сайт] / Hawkynt. --- \onlineinfo{https://hawkynt.github.io/Cipher/docs/algorithms/block-ciphers/magenta.html}
 \end{thebibliography}
 \endgroup

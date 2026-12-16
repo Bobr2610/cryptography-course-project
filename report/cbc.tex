@@ -4,7 +4,7 @@
 \begin{tikzpicture}[x=1cm,y=-.91cm,font=\SmallFont,
  wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
  part/.style={draw,minimum height=.72cm,minimum width=2.15cm,inner sep=1pt}]
-\fill[black!5] (0,0) rectangle (15.1,13.4);
+\path[use as bounding box] (0,0) rectangle (15.1,13.4);
 \draw[black!35] (.45,6.7)--(14.65,6.7);
 \foreach \dy/\title/\inputword/\outputword/\func/\opY/\boxY/\tap in
  {0/Шифрование/P/C/E/2.75/4.15/5.05,6.7/Расшифрование/C/P/D/4.15/2.75/1.85}{

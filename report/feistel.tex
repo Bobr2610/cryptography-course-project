@@ -5,7 +5,7 @@
   wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
   part/.style={draw,minimum height=.72cm,minimum width=3.55cm,align=center},
   half/.style={minimum width=2cm,minimum height=.7cm,inner sep=0pt}]
-\fill[black!5] (-3.65,-.65) rectangle (11.45,14.55);
+\path[use as bounding box] (-3.65,-.65) rectangle (11.45,14.55);
 \node[part] at (2,0) {Открытый блок $M$};
 \node[part] at (9,0) {Ключ $K$};
 \draw[wire] (2,.36)-- node[right]{128} (2,1.3);
@@ -28,7 +28,7 @@
 \node[part] (sub) at (9,3.4) {Выбор $k_{\after}$};
 \draw[wire] (sub.west)--(6.6,3.4)--(6.6,2.63)--node[above,pos=.34]{$k_{\after}$, 64 бита}(2.12,2.63)--(fun.north);
 \draw[wire] (.55,3.93)--(.55,4.52)--(3.45,5.25)--(3.45,5.74);
-\draw[wire,preaction={draw=black!5,line width=3pt,-}] (3.45,4.52)--(.55,5.25)--(.55,5.74);
+\draw[wire,preaction={draw=white,line width=3pt,-}] (3.45,4.52)--(.55,5.25)--(.55,5.74);
 \draw (0,5.74) rectangle (4,6.44) (2,5.74)--(2,6.44);
 \node[half] at (1,6.09) {$L_{\after}$};
 \node[half] at (3,6.09) {$R_{\after}$};

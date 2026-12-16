@@ -18,8 +18,9 @@
 \setlength{\emergencystretch}{3em}
 \raggedbottom
 \newcommand{\major}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
-\titleformat{\section}{\HeadingStyle}{\thesection}{.6em}{}
-\titleformat{\subsection}{\HeadingStyle}{\thesubsection}{.6em}{}
+\titleformat{\section}{\HeadingStyle}{\hspace*{\ReportIndent}\thesection}{.6em}{}
+\titleformat{name=\section,numberless}{\HeadingStyle}{}{0pt}{\MakeUppercase}
+\titleformat{\subsection}{\HeadingStyle}{\hspace*{\ReportIndent}\thesubsection}{.6em}{}
 \titlespacing{\section}{0pt}{0pt}{\HeadingGap}
 \titlespacing{\subsection}{0pt}{\HeadingGap}{\SubheadingGap}
 \makeatletter
@@ -48,10 +49,10 @@
 }{%
   \end{minipage}%
   \end{lrbox}%
-  \noindent\fcolorbox{black!48}{black!3}{\usebox{\snippetbody}}%
+  \noindent{\color{black!48}\fbox{\color{black}\usebox{\snippetbody}}}%
   \end{minipage}\par\smallskip
 }
-\tikzset{box/.style={draw,rounded corners=2pt,align=center,inner sep=6pt,fill=black!3},flow/.style={-{Stealth},thick}}
+\tikzset{box/.style={draw,rounded corners=2pt,align=center,inner sep=6pt},flow/.style={-{Stealth},thick}}
 \newcommand{\shot}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2.png}\caption{#3}\label{shot:#2}\end{figure}}
 \newcommand{\TableHead}[1]{\multicolumn{1}{c|}{#1}}
 \newcommand{\FirstHead}[1]{\multicolumn{1}{|c|}{#1}}

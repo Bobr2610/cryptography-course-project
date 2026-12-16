@@ -4,7 +4,7 @@
 \begin{tikzpicture}[x=1cm,y=-1cm,font=\SmallFont,
  wire/.style={line width=.65pt,-{Stealth[length=2.1mm]}},
  part/.style={draw,minimum height=.72cm,minimum width=2.3cm,inner sep=1pt}]
-\fill[black!5] (-.45,-.8) rectangle (14.65,12.8);
+\path[use as bounding box] (-.45,-.8) rectangle (14.65,12.8);
 \foreach \x/\word in {4/A,9/B}{
  \node[part] (in\word) at (\x,0) {$\word_{i-1}$};
  \node[part] (out\word) at (\x,12) {$\word_i$};
@@ -28,7 +28,7 @@
 \draw[wire] (inB)--(xorB);
 \draw[wire] (sumA)--(outA);
 \draw[wire] (sumB)--(outB);
-\draw[wire,preaction={draw=black!5,line width=3pt,-}] (keyA.west)--(sumA.east);
+\draw[wire,preaction={draw=white,line width=3pt,-}] (keyA.west)--(sumA.east);
 \draw[wire] (keyB.west)--(sumB.east);
 \foreach \x/\y/\word/\arg in {9/1.6/A/{B_{i-1}},4/7/B/{A_i}}{
  \fill (\x,\y) circle[radius=1.6pt] (\x,\y+1.55) circle[radius=1.6pt];
